@@ -1,0 +1,37 @@
+name: shirabe
+# Keeps Formula/shirabe.rb on the latest lostcoords/shirabe-cli release.
+# The tap pulls instead of the CLI pushing, so no cross-repo token is needed.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shirabe
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Regenerate the formula from the latest release
+        run: |
+          tag=$(gh release view -R lostcoords/shirabe-cli --json tagName --jq .tagName)
+          curl -fsSL "https://raw.githubusercontent.com/lostcoords/shirabe-cli/$tag/scripts/homebrew-formula.sh" \
+            | sh -s -- "${tag#v}" > Formula/shirabe.rb.new
+          mv Formula/shirabe.rb.new Formula/shirabe.rb
+          git add Formula/shirabe.rb
+          if git diff --cached --quiet; then
+            echo "Formula already at $tag"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "shirabe ${tag#v}"
+          git push
