@@ -7,23 +7,23 @@ class Parcela < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lostcoords/parcela/releases/download/v0.12.0/parcela-aarch64-apple-darwin.tar.gz"
-      sha256 "5865178446c033f914959920a433a22d64daf7f716cf8e8066758f3b7743324b"
+      url "https://github.com/lostcoords/parcela/releases/download/v0.13.0/parcela-aarch64-apple-darwin.tar.gz"
+      sha256 "f1c89f6fdb4b8e23819cd10a35bd0d30b262d102b97f6a91ea9477588b686647"
     end
     on_intel do
-      url "https://github.com/lostcoords/parcela/releases/download/v0.12.0/parcela-x86_64-apple-darwin.tar.gz"
-      sha256 "326510ae3701d40a998fe65a5df3f5cd2119b0f5407a9375d11ad26f36652dd2"
+      url "https://github.com/lostcoords/parcela/releases/download/v0.13.0/parcela-x86_64-apple-darwin.tar.gz"
+      sha256 "13162f9f5063a6d0c42c4740f2ad23f2c8e12d78dd35c2535dd5e9e825825ac4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lostcoords/parcela/releases/download/v0.12.0/parcela-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1c60d440c8abd95284e023b04075c6789f2b03dbcdb2f645c87f66787853dca3"
+      url "https://github.com/lostcoords/parcela/releases/download/v0.13.0/parcela-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7d0a63dc1a328e301140d50054520b403e746abd057bc2fef28a65d0131fcff0"
     end
     on_intel do
-      url "https://github.com/lostcoords/parcela/releases/download/v0.12.0/parcela-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8641d525a1dd55a30c7cc3f6444e487c0767a47551c0a3f2f3b9041be394a34e"
+      url "https://github.com/lostcoords/parcela/releases/download/v0.13.0/parcela-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5629006cb5662fb7331ab999816e9aed27e60e67c871a0fb70330ff6db8886b2"
     end
   end
 
